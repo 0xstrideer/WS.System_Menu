@@ -1,0 +1,59 @@
+# Configuração padrão do projeto. Copie e edite à vontade.
+# Referência completa das chaves: README.md, seção "Personalização".
+
+[app]
+name = "WS.System"
+prompt_name = "WS㉿System"        # nome no prompt ┌─[WS㉿System]──
+description = "Menu Customs"
+version = "1.0"
+last_update = "2026-11-28"
+author = "@0xStrideer"
+modules_dir = "../modules"       # relativo a este arquivo
+
+[appearance]
+theme = "panel"                  # panel (banner + painel) | chanvy (clássico)
+primary = "red"                  # slugs, índices, nome no prompt
+secondary = "yellow"             # autor e ► dos submenus
+accent = "white"                 # moldura do prompt ┌─[ ]──[ ]─[ ]: └─────►
+text = "white"                   # títulos e rótulos
+muted = "gray"                   # bordas, rótulos de grupo, sombra do banner
+art = "white"                    # banner e logo
+info = "red"                     # mensagens [*] (ajuda); avisos [!] seguem amarelos
+banner = "banner.txt"            # caminho, ou texto multilinha entre """ """
+logo = "logo.txt"                # desenho à esquerda do painel
+show_banner = true
+show_logo = true
+show_version = true
+show_last_update = true
+show_count = true                # "Ferramentas (⚛ N)" nos submenus
+charset = "auto"                 # auto | utf8 | ascii
+clear_screen = true
+
+[system]                         # informações do computador (tema panel)
+enabled = true
+host = "Gabriel Strider"         # vazio = nome do computador
+fields = ["os", "host", "kernel", "uptime", "datetime", "shell",
+          "cpu", "memory", "gpu", "disks", "ip"]
+
+[menu]
+title = "Home"
+
+# Digite /tools (ou "ferramentas", "f") para abrir a lista.
+# Para adicionar uma ferramenta: crie modules/<nome>.py com uma função run(ctx)
+# e acrescente um [[menu.items.items]] abaixo.
+[[menu.items]]
+title = "Ferramentas"
+slug = "tools"
+aliases = ["ferramentas", "f"]
+
+  [[menu.items.items]]
+  title = "Zalgo Generator"
+  slug = "zalgo"
+  description = "texto amaldiçoado com caracteres combinantes"
+  action = "zalgo:run"
+
+  [[menu.items.items]]
+  title = "ASCII Generator"
+  slug = "ascii"
+  description = "arte ASCII/braille a partir de imagens .png"
+  action = "ascii_art:run"

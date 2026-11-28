@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Testes unitários
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Fumaça - menu sem TTY (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          chmod +x launch.sh
+          printf 'lixo\n1\n\n/menu\n/exit\n' | ./launch.sh config/menu.toml
+          # Fallback ASCII: terminal que não codifica UTF-8 (LANG=C não serve: o Python 3.7+ o converte em C.UTF-8)
+          printf '/exit\n' | PYTHONIOENCODING=ascii ./launch.sh config/menu.toml | grep -q -- '+----->'
+
+      - name: Fumaça - menu sem TTY (Windows / CMD)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          (echo lixo& echo 1& echo.& echo /menu& echo /exit) | launch.cmd config\menu.toml || exit /b 1
+
+      - name: Fumaça - Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          "/exit" | .\launch.cmd config\menu.toml
+          if ($LASTEXITCODE -ne 0) { exit 1 }
