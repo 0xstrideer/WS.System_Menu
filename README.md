@@ -1,4 +1,4 @@
-<img width="914" height="523" alt="Sem título" src="https://github.com/user-attachments/assets/eb622d81-4102-40cd-babd-862ce401e80a" />
+<img width="1112" height="584" alt="Sem título" src="https://github.com/user-attachments/assets/8157ae73-c8bf-4a7d-9b37-5040d9af9762" />
 
 Um menu pessoal para o terminal, que vou customizando conforme os projetos que crio ao longo do tempo.
 
